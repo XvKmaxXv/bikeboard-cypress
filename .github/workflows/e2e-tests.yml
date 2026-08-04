@@ -30,11 +30,11 @@ jobs:
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cypress-screenshots-chrome
+          name: cypress-screenshots-${{ github.event.inputs.browser }}
           path: cypress/screenshots
       - name: Upload Videos
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cypress-video-chrome
+          name: cypress-video-${{ github.event.inputs.browser }}
           path: cypress/videos
