@@ -7,6 +7,10 @@ on:
         description: 'Escolha o Ambiente de sua preferencia (local, homolog, production)'
         required: true
         default: 'http://localhost:3000'
+      browser:
+        description: 'Escolha o navegador de sua preferencia'
+        required: true
+        default: 'chrome'
 
 jobs:
   tests:
@@ -20,7 +24,7 @@ jobs:
           BASE_URL: ${{ github.event.inputs.base_url }}
         with:
           start: npm start
-          browser: chrome
+          browser: ${{ github.event.inputs.browser }}
       
       - name: Upload Screenshots
         uses: actions/upload-artifact@v4
