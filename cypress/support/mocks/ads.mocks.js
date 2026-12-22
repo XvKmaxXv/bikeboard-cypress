@@ -1,7 +1,4 @@
-const ENABLE_MOCKS = true
-
 Cypress.Commands.add('setupAdCreationMock', (bikeData) => {
-  if (!ENABLE_MOCKS) return
 
   cy.intercept('POST', '**/anuncios', {
     statusCode: 201,

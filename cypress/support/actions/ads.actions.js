@@ -1,5 +1,3 @@
-// Cypress custom commands for bike ad actions
-
 Cypress.Commands.add('gotoHomePage', () => {
   cy.visit('/')
   cy.title().should('contain', 'BikeBoard')
@@ -15,7 +13,7 @@ Cypress.Commands.add('fillAdForm', (bikeData) => {
   cy.get('label').contains('Título do Anúncio *').parent().find('input').type(bikeData.title)
   cy.get('label').contains('Descrição Detalhada *').parent().find('textarea').type(bikeData.description)
   
-  cy.get('select').select('Caloi', { force: true }) 
+  cy.get('select').select(bikeData.brand, { force: true })
   
   cy.get('label').contains('Modelo *').parent().find('input').type(bikeData.model)
   cy.get('label').contains('Preço (R$) *').parent().find('input').type(bikeData.price.toString())

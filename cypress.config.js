@@ -1,15 +1,18 @@
 require('dotenv').config({ quiet: true })
-const { defineConfig } = require("cypress");
+const { defineConfig } = require('cypress')
+const { plugin: cypressGrepPlugin } = require('@cypress/grep/plugin')
 
 module.exports = defineConfig({
   e2e: {
-    setupNodeEvents(on, config) {
-      // implement node event listeners here
-    },
     baseUrl: process.env.BASE_URL,
     viewportWidth: 1920,
     viewportHeight: 1080,
-    screenshotOnRunFailure: false,
-    video: true
-  },
-});
+    video: true,
+    allowCypressEnv: false,
+    defaultBrowser: 'chrome',
+    setupNodeEvents(on, config) {
+      cypressGrepPlugin(config)
+      return config
+    }
+  }
+})
