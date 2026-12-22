@@ -1,3 +1,4 @@
+require('dotenv').config({ quiet: true })
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({

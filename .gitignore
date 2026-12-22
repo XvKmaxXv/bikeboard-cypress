@@ -1,4 +1,14 @@
-node_modules
-cypress/downloads
-cypress/screenshots
-cypress/videos
+# Dependências
+node_modules/
+
+# Cypress
+cypress/downloads/
+cypress/screenshots/
+cypress/videos/
+
+# Variáveis de ambiente
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

@@ -1,40 +1,55 @@
 name: E2E Tests
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
-      base_url:
-        description: 'Escolha o Ambiente de sua preferencia (local, homolog, production)'
-        required: true
-        default: 'http://localhost:3000'
       browser:
-        description: 'Escolha o navegador de sua preferencia'
+        description: 'Navegador'
+        type: choice
         required: true
-        default: 'chrome'
+        default: chrome
+        options: [chrome, firefox, edge]
 
 jobs:
-  tests:
+  e2e-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: http://localhost:3000
+      BROWSER: ${{ inputs.browser || 'chrome' }}
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Cypress run
+      - name: Baixar o código
+        uses: actions/checkout@v6
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Rodar os testes E2E
         uses: cypress-io/github-action@v7
-        env:
-          BASE_URL: ${{ github.event.inputs.base_url }}
         with:
-          start: npm start
-          browser: ${{ github.event.inputs.browser }}
-      
-      - name: Upload Screenshots
-        uses: actions/upload-artifact@v4
-        if: always()
+          start: yarn start
+          wait-on: 'http://localhost:3000'
+          browser: ${{ env.BROWSER }}
+
+      - name: Publicar os screenshots
+        if: failure()
+        uses: actions/upload-artifact@v6
         with:
-          name: cypress-screenshots-${{ github.event.inputs.browser }}
+          name: cypress-screenshots-${{ env.BROWSER }}
           path: cypress/screenshots
-      - name: Upload Videos
-        uses: actions/upload-artifact@v4
-        if: always()
+          if-no-files-found: ignore
+
+      - name: Publicar os vídeos
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
         with:
-          name: cypress-video-${{ github.event.inputs.browser }}
+          name: cypress-videos-${{ env.BROWSER }}
           path: cypress/videos
+          retention-days: 14
