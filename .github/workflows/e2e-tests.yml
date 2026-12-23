@@ -31,6 +31,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Conferir a formatação
+        run: |
+          yarn install --frozen-lockfile
+          yarn format:check
+
       - name: Rodar os testes E2E
         uses: cypress-io/github-action@v7
         with:

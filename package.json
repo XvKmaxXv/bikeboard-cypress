@@ -7,7 +7,9 @@
     "start": "serve -s src",
     "cy:open": "cypress open",
     "cy:run": "cypress run --browser chrome",
-    "test": "start-server-and-test start http://localhost:3000 cy:run"
+    "test": "start-server-and-test start http://localhost:3000 cy:run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "cypress",
@@ -23,6 +25,7 @@
     "@cypress/grep": "^7.0.0",
     "cypress": "15.21.2",
     "dotenv": "^18.0.10",
+    "prettier": "^3.10.3",
     "start-server-and-test": "^3.0.13"
   }
 }
