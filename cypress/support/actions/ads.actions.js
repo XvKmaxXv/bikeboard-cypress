@@ -38,3 +38,7 @@ Cypress.Commands.add('alertMessage', (label, message) => {
   cy.get('label').contains(label).should('be.visible')
   cy.get('label').contains(label).parent().find('p.alert-message').should('contain.text', message)
 })
+
+Cypress.Commands.add('fieldValue', (label, value) => {
+  cy.contains('label', label).parent().find('input, textarea').should('have.value', value)
+})
