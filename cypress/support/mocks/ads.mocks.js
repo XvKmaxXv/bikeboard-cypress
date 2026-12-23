@@ -23,3 +23,17 @@ Cypress.Commands.add('setupAdCreationMock', (bikeData) => {
   }).as('createAd')
 })
 
+Cypress.Commands.add('setupAdCreationErrorMock', () => {
+  cy.intercept('POST', '**/anuncios', {
+    statusCode: 500,
+    body: { sucesso: false, erro: 'Falha no banco de dados' }
+  }).as('createAd')
+})
+
+Cypress.Commands.add('setupAdRejectionMock', message => {
+  cy.intercept('POST', '**/anuncios', {
+    statusCode: 200,
+    body: { sucesso: false, erro: message }
+  }).as('createAd')
+})
+
