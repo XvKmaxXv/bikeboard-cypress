@@ -15,6 +15,9 @@ const toApiAd = (bike, id) => ({
 Cypress.Commands.add('setupBoardMock', bikes => {
   cy.intercept(
     { method: 'GET', pathname: '/api/anuncios' },
-    { statusCode: 200, body: { sucesso: true, anuncios: bikes.map((bike, i) => toApiAd(bike, i + 1)) } }
+    {
+      statusCode: 200,
+      body: { sucesso: true, anuncios: bikes.map((bike, i) => toApiAd(bike, i + 1)) }
+    }
   ).as('listAds')
 })

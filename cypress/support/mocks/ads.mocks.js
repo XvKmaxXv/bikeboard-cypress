@@ -1,10 +1,9 @@
-Cypress.Commands.add('setupAdCreationMock', (bikeData) => {
-
+Cypress.Commands.add('setupAdCreationMock', bikeData => {
   cy.intercept('POST', '**/anuncios', {
     statusCode: 201,
     body: {
       sucesso: true,
-      mensagem: "Anúncio criado com sucesso!",
+      mensagem: 'Anúncio criado com sucesso!',
       anuncio: {
         id: 1,
         titulo: bikeData.title,
@@ -15,7 +14,7 @@ Cypress.Commands.add('setupAdCreationMock', (bikeData) => {
         anoFabricacao: bikeData.year,
         nomeVendedor: bikeData.sellerName,
         whatsapp: bikeData.whatsapp,
-        status: "em analise",
+        status: 'em analise',
         criadoEm: new Date().toISOString(),
         atualizadoEm: new Date().toISOString()
       }
@@ -36,4 +35,3 @@ Cypress.Commands.add('setupAdRejectionMock', message => {
     body: { sucesso: false, erro: message }
   }).as('createAd')
 })
-

@@ -9,15 +9,23 @@ Cypress.Commands.add('clickAdvertiseLink', () => {
   cy.get('h3').contains('Anunciar Bicicleta').should('be.visible')
 })
 
-Cypress.Commands.add('fillAdForm', (bikeData) => {
+Cypress.Commands.add('fillAdForm', bikeData => {
   cy.get('label').contains('Título do Anúncio *').parent().find('input').type(bikeData.title)
-  cy.get('label').contains('Descrição Detalhada *').parent().find('textarea').type(bikeData.description)
-  
+  cy.get('label')
+    .contains('Descrição Detalhada *')
+    .parent()
+    .find('textarea')
+    .type(bikeData.description)
+
   cy.get('select').select(bikeData.brand, { force: true })
-  
+
   cy.get('label').contains('Modelo *').parent().find('input').type(bikeData.model)
   cy.get('label').contains('Preço (R$) *').parent().find('input').type(bikeData.price.toString())
-  cy.get('label').contains('Ano de Fabricação *').parent().find('input').type(bikeData.year.toString())  
+  cy.get('label')
+    .contains('Ano de Fabricação *')
+    .parent()
+    .find('input')
+    .type(bikeData.year.toString())
   cy.get('label').contains('Seu Nome *').parent().find('input').type(bikeData.sellerName)
   cy.get('label').contains('WhatsApp *').parent().find('input').type(bikeData.whatsapp)
 })
