@@ -1,6 +1,6 @@
 # BikeBoard: testes E2E com Cypress
  
-![E2E Tests](https://github.com/XvKmaxXv/bikeboard-cypress/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
+![E2E Tests](https://github.com/matheus-peyerl/bikeboard-cypress/actions/workflows/e2e-tests.yml/badge.svg?branch=main)
 ![Cypress](https://img.shields.io/badge/Cypress-69D3A7?style=flat-square&logo=cypress&logoColor=black)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black)
@@ -79,7 +79,7 @@ bikeboard-cypress/
 ### Instalação
  
 ```bash
-git clone https://github.com/XvKmaxXv/bikeboard-cypress.git
+git clone https://github.com/matheus-peyerl/bikeboard-cypress.git
 cd bikeboard-cypress
 yarn install
 cp .env.example .env
@@ -170,7 +170,7 @@ O curso cobre 6 cenários do cadastro. Por conta própria, acrescentei:
 
 A mesma aplicação, com os mesmos 23 testes e os mesmos IDs, automatizada com três ferramentas:
 
-| | [Playwright](https://github.com/XvKmaxXv/bikeboard-playwright) | [Cypress](https://github.com/XvKmaxXv/bikeboard-cypress) | [Robot Framework](https://github.com/XvKmaxXv/bikeboard-robot) |
+| | [Playwright](https://github.com/matheus-peyerl/bikeboard-playwright) | [Cypress](https://github.com/matheus-peyerl/bikeboard-cypress) | [Robot Framework](https://github.com/matheus-peyerl/bikeboard-robot) |
 | --- | --- | --- | --- |
 | Linguagem dos testes | JavaScript | JavaScript | Keywords (mocks em JavaScript) |
 | Navegadores a cada push | Chromium, Firefox e WebKit | Chrome | Chromium |
@@ -191,4 +191,4 @@ A mesma aplicação, com os mesmos 23 testes e os mesmos IDs, automatizada com t
  
 ---
  
-Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/XvKmaxXv)
+Feito por **Matheus Peyerl** · [LinkedIn](https://www.linkedin.com/in/matheus-peyerl) · [GitHub](https://github.com/matheus-peyerl)
